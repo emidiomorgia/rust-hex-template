@@ -1,0 +1,74 @@
+[package]
+name = "catalog-hex-basic"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+description = "Catalog - Hexagonal Architecture (livello 1, con sezione DDD + CQS)"
+
+[lib]
+name = "catalog"
+path = "src/lib.rs"
+
+[[bin]]
+name = "catalog"
+path = "src/main.rs"
+
+[dependencies]
+# REST + JSON
+axum = "0.8"
+tower-http = { version = "0.7", features = ["cors", "trace"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+regex = "1"
+percent-encoding = "2"
+
+# Runtime asincrono e calcolo CPU bound
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+futures = "0.3"
+async-trait = "0.1"
+rayon = "1"
+
+# PostgreSQL, stack bloccante: Diesel (libpq compilata dai sorgenti, senza TLS)
+diesel = { version = "2.4", features = ["postgres", "r2d2", "chrono", "uuid", "numeric"] }
+diesel_migrations = { version = "2.4", features = ["postgres"] }
+pq-sys = { version = "0.7", features = ["bundled_without_openssl"] }
+# PostgreSQL, stack reattivo: SQLx
+sqlx = { version = "0.9", default-features = false, features = ["derive", "runtime-tokio", "postgres", "chrono", "uuid", "bigdecimal"] }
+
+# MongoDB, API sincrona e asincrona
+mongodb = { version = "3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver", "sync"] }
+
+# Kafka (librdkafka compilata dai sorgenti, senza TLS)
+rdkafka = { version = "0.40", features = ["libz-static"] }
+
+# Tipi di dominio
+bigdecimal = "0.4"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+thiserror = "2"
+
+# OpenAPI
+utoipa = { version = "6", features = ["axum_extras", "chrono", "uuid"] }
+utoipa-axum = "0.3"
+utoipa-swagger-ui = { version = "10", features = ["axum", "vendored"] }
+
+# Log
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+mockall = "0.15"
+testcontainers = "0.29"
+testcontainers-modules = { version = "0.16", features = ["postgres", "mongo", "kafka"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream"] }
+tower = { version = "0.5", features = ["util"] }
+libc = "0.2"
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Le dipendenze non si modificano: ottimizzarle poco costa una volta sola
+[profile.dev.package."*"]
+debug = false

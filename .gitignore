@@ -1,0 +1,17 @@
+# Build Rust
+target/
+
+# Log
+*.log
+
+# IDE
+.idea/
+
+# Frontend (Node)
+node_modules/
+dist/
+.angular/
+.next/
+coverage/
+npm-debug.log*
+.env.local

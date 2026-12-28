@@ -1,0 +1,214 @@
+{
+ "adapter/in/rest/mapper/ProductRestMapperTest": [
+  "lib",
+  "adapter::inbound::rest::product::mapper"
+ ],
+ "application/service/CategoryInsightsApplicationServiceTest": [
+  "lib",
+  "application::service::insights"
+ ],
+ "application/service/reactive/ReactiveCategoryInsightsApplicationServiceTest": [
+  "lib",
+  "application::service::reactive::insights"
+ ],
+ "application/simulation/MonteCarloDemandSimulatorTest": [
+  "lib",
+  "application::simulation"
+ ],
+ "e2e/HealthAndOpenApiE2ETest": [
+  "e2e",
+  "health_and_open_api"
+ ],
+ "domain/reservation/StockItemTest": [
+  "lib",
+  "domain::reservation::stock_item"
+ ],
+ "domain/reservation/StockReservationTest": [
+  "lib",
+  "domain::reservation::stock_reservation"
+ ],
+ "application/reservation/ReservationHandlersTest": [
+  "lib",
+  "application::reservation::handler"
+ ],
+ "adapter/out/bus/cdi/CdiCommandBusTest": [
+  "database",
+  "command_bus"
+ ],
+ "adapter/out/persistence/jpa/ProductPersistenceAdapterTest": [
+  "database",
+  "product_persistence_adapter"
+ ],
+ "adapter/out/persistence/jpa/ProductPersistenceAdapterUnitTest": [
+  [
+   "lib",
+   "adapter::outbound::persistence::postgres::diesel::product::tests"
+  ],
+  [
+   "database",
+   "product_persistence_adapter::unit"
+  ]
+ ],
+ "adapter/out/persistence/jpa/ProductQueriesTest": [
+  "lib",
+  "adapter::outbound::persistence::postgres::diesel::product::queries"
+ ],
+ "adapter/out/persistence/jpa/mapper/ProductEntityMapperTest": [
+  "lib",
+  "adapter::outbound::persistence::postgres::diesel::product::row"
+ ],
+ "application/service/ProductApplicationServiceTest": [
+  "lib",
+  "application::service::product"
+ ],
+ "e2e/ProductResourceE2ETest": [
+  "e2e",
+  "product_resource"
+ ],
+ "adapter/in/rest/mapper/SupplierRestMapperTest": [
+  "lib",
+  "adapter::inbound::rest::supplier::mapper"
+ ],
+ "adapter/out/persistence/mongo/SupplierPersistenceAdapterTest": [
+  "database",
+  "supplier_persistence_adapter"
+ ],
+ "adapter/out/persistence/mongo/SupplierPersistenceAdapterUnitTest": [
+  "lib",
+  "adapter::outbound::persistence::mongo::supplier"
+ ],
+ "adapter/out/persistence/mongo/SupplierQueriesTest": [
+  "lib",
+  "adapter::outbound::persistence::mongo::queries"
+ ],
+ "adapter/out/persistence/mongo/mapper/SupplierDocumentMapperTest": [
+  "lib",
+  "adapter::outbound::persistence::mongo::document"
+ ],
+ "application/service/SupplierApplicationServiceTest": [
+  "lib",
+  "application::service::supplier"
+ ],
+ "e2e/SupplierResourceE2ETest": [
+  "e2e",
+  "supplier_resource"
+ ],
+ "adapter/in/rest/mapper/CategoryInsightsRestMapperTest": [
+  "lib",
+  "adapter::inbound::rest::insights::mapper"
+ ],
+ "adapter/out/persistence/jpa/CategoryStatisticsPersistenceAdapterTest": [
+  "database",
+  "category_statistics_persistence_adapter::blocking"
+ ],
+ "adapter/out/persistence/jpa/CategoryStatisticsPersistenceAdapterUnitTest": [
+  "lib",
+  "adapter::outbound::persistence::postgres::diesel::statistics"
+ ],
+ "adapter/out/persistence/jpa/reactive/ReactiveCategoryStatisticsPersistenceAdapterTest": [
+  "database",
+  "category_statistics_persistence_adapter::reactive"
+ ],
+ "e2e/CategoryInsightsResourceE2ETest": [
+  "e2e",
+  "category_insights_resource::blocking"
+ ],
+ "e2e/ReactiveCategoryInsightsResourceE2ETest": [
+  "e2e",
+  "category_insights_resource::reactive"
+ ],
+ "adapter/out/persistence/mongo/reactive/ReactiveSupplierPersistenceAdapterTest": [
+  "database",
+  "reactive_supplier_persistence_adapter"
+ ],
+ "adapter/out/persistence/mongo/reactive/ReactiveSupplierPersistenceAdapterUnitTest": [
+  "lib",
+  "adapter::outbound::persistence::mongo::reactive_supplier"
+ ],
+ "application/service/reactive/ReactiveSupplierApplicationServiceTest": [
+  "lib",
+  "application::service::reactive::supplier"
+ ],
+ "e2e/ReactiveSupplierResourceE2ETest": [
+  "e2e",
+  "reactive_supplier_resource"
+ ],
+ "adapter/in/rest/reservation/ReservationRestMapperTest": [
+  "lib",
+  "adapter::inbound::rest::reservation::mapper"
+ ],
+ "e2e/ReservationResourceE2ETest": [
+  "e2e",
+  "reservation_resource"
+ ],
+ "e2e/ReservationKafkaE2ETest": [
+  "e2e",
+  "reservation_kafka"
+ ],
+ "application/service/reactive/ReactiveProductApplicationServiceTest": [
+  "lib",
+  "application::service::reactive::product"
+ ],
+ "adapter/out/persistence/jpa/reactive/ReactiveProductPersistenceAdapterTest": [
+  "database",
+  "reactive_product_persistence_adapter"
+ ],
+ "adapter/out/persistence/jpa/reactive/ReactiveProductPersistenceAdapterUnitTest": [
+  [
+   "lib",
+   "adapter::outbound::persistence::postgres::sqlx::product::tests"
+  ],
+  [
+   "database",
+   "reactive_product_persistence_adapter::unit"
+  ]
+ ],
+ "e2e/ReactiveProductResourceE2ETest": [
+  "e2e",
+  "reactive_product_resource"
+ ],
+ "adapter/out/messaging/kafka/reservation/KafkaReservationIntegrationEventPublisherUnitTest": [
+  "lib",
+  "adapter::outbound::messaging::kafka::reservation"
+ ],
+ "adapter/in/messaging/kafka/ProductImportedConsumerUnitTest": [
+  "lib",
+  "adapter::inbound::messaging::kafka::product_imported"
+ ],
+ "adapter/in/messaging/kafka/mapper/ProductMessageMapperTest": [
+  "lib",
+  "adapter::inbound::messaging::kafka::mapper"
+ ],
+ "adapter/in/messaging/kafka/reactive/ReactiveProductImportedConsumerUnitTest": [
+  "lib",
+  "adapter::inbound::messaging::kafka::reactive"
+ ],
+ "adapter/out/messaging/kafka/KafkaProductEventPublisherUnitTest": [
+  "lib",
+  "adapter::outbound::messaging::kafka::product"
+ ],
+ "adapter/out/messaging/kafka/mapper/ProductCreatedMessageMapperTest": [
+  "lib",
+  "adapter::outbound::messaging::kafka::message"
+ ],
+ "adapter/out/messaging/kafka/reactive/ReactiveKafkaProductEventPublisherUnitTest": [
+  "lib",
+  "adapter::outbound::messaging::kafka::reactive_product"
+ ],
+ "application/handler/ProductImportedHandlerTest": [
+  "lib",
+  "application::handler::product_imported"
+ ],
+ "application/handler/reactive/ReactiveProductImportedHandlerTest": [
+  "lib",
+  "application::handler::reactive"
+ ],
+ "e2e/ProductKafkaE2ETest": [
+  "e2e",
+  "product_kafka"
+ ],
+ "e2e/ReactiveProductKafkaE2ETest": [
+  "e2e",
+  "reactive_product_kafka"
+ ]
+}
